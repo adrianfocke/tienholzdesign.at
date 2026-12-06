@@ -1,4 +1,3 @@
-import { ArrowTopRightIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
 
 export function LinkWrapper(props: { link: string; content: React.ReactNode, underlined?: boolean }) {

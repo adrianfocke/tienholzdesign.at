@@ -2,13 +2,13 @@ import type { Language } from '../tina/templating/special-fields';
 
 export default {
   project: {
-    applicationName: 'Tien Holz Design',
+    applicationName: 'CocoDevi',
     /** The base URL for the project without the protocol */
-    url: 'tienholzdesign.at',
+    url: 'cocodevi.com',
     authors: [
       {
-        name: 'Tien Holz',
-        url: 'tienholzdesign.at',
+        name: 'CocoDevi',
+        url: 'cocodevi.com',
       },
     ],
   },

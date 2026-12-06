@@ -5,8 +5,6 @@ import type { PageAndNavigationQuery } from '../../tina/__generated__/types';
 import { LanguageContext } from '../../utils/context/language';
 import type { Language } from '../../tina/templating/special-fields';
 import { renderBlocks } from '../../tina/templating/utils';
-import Navigation from '../../components/Navigation/Navigation';
-import Footer from '../../components/Footer/Footer';
 
 type ClientPageProps = {
   query: string;
@@ -27,11 +25,11 @@ export default function ClientPage(props: ClientPageProps) {
   return (
     <div data-testid='client-page'>
       <LanguageContext.Provider value={props.language}>
-        <Navigation {...data.navigation} />
+        {/* <Navigation {...data.navigation} /> */}
         {data.page.blocks?.map((block, i) => {
           return renderBlocks(block, i);
         })}
-        <Footer {...data.footer} />
+        {/* <Footer {...data.footer} /> */}
       </LanguageContext.Provider>
     </div>
   );
