@@ -11,6 +11,18 @@ import CallToActionTemplate from '../CallToAction/CallToActionTemplate';
 import TextTemplate from '../Text/TextTemplate';
 import HeadingTemplate from '../Heading/HeadingTemplate';
 
+const NestedImageTemplate = {
+  name: "NestedImage",
+  label: "Nested Image",
+  fields: [
+    {
+      name: "image",
+      label: "Image",
+      type: "image",
+    }
+  ],
+} as Template;
+
 export default {
   name: 'Image',
   label: 'Image',
@@ -43,6 +55,7 @@ export default {
             CallToActionTemplate,
             TextTemplate,
             HeadingTemplate,
+            NestedImageTemplate
           ],
         },
       ],
@@ -67,3 +80,4 @@ export default {
     },
   ],
 } as Template;
+
