@@ -30,6 +30,7 @@ export default {
       lg: '4',
       xl: '4',
     },
+    textColor: 'white',
     headingSize: {
       initial: '4',
       xs: "4",

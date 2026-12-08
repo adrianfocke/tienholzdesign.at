@@ -1,16 +1,14 @@
-// import { Inter as Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans as Sans, Platypi as Serif } from 'next/font/google';
 import localFont from 'next/font/local';
 
-export const sans = localFont({
-  src: '../public/fonts/albert-sans_normal_400.ttf',
+export const sans = Sans({
   style: 'normal',
-  variable: '--font-local',
+  variable: '--font-sans',
 });
 
-export const serif = localFont({
-  src: '../public/fonts/albert-sans_normal_400.ttf',
+export const serif = Serif({
   style: 'normal',
-  variable: '--font-local',
+  variable: '--font-serif',
 });
 
 

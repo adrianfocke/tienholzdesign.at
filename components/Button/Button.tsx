@@ -15,7 +15,7 @@ function Component(props: PageBlocksButton) {
     <Button
       data-tina-field={tinaField(props ?? props)}
       variant={(props.settings?.variant as any) ?? 'classic'}
-      style={{ cursor: 'pointer' }}
+      style={{ cursor: 'pointer', color: config.layout.textColor }}
       radius={config.layout.radius}
     >
       {props?.[text] || 'Add your text here'}

@@ -20,7 +20,7 @@ export default function Component(
         props.extraProps?.tinaFieldDisabled ? undefined : tinaField(props)
       }
       size={config.layout.textSize}
-      style={{ whiteSpace: 'pre-line' }}
+      style={{ whiteSpace: 'pre-line', color: config.layout.textColor }}
     >
       {props[text] ? props[text] : 'Add your text here'}
     </Text>
