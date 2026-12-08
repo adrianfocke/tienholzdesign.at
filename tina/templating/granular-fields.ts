@@ -37,6 +37,7 @@ export const aspectRatios = [
   '4/1',
   '3/1',
   '2/1',
+  'fullsize',
 ] as const;
 
 export type AspectRatio = (typeof aspectRatios)[number];
@@ -51,6 +52,7 @@ export const aspectRatioMap: Record<AspectRatio, number> = {
   '4/1': 4 / 1,
   '3/1': 3 / 1,
   '2/1': 2 / 1,
+  'fullsize': 16 / 9,
 };
 
 const aspectRatioFieldLabel = {

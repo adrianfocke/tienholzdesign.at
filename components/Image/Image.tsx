@@ -1,5 +1,6 @@
 import { AspectRatio, Flex, Box, Card } from '@radix-ui/themes';
 import NextImage from 'next/image';
+import { useEffect, useState } from 'react';
 import { aspectRatioMap } from '../../tina/templating/granular-fields';
 import { tinaField } from 'tinacms/dist/react';
 import type { PageBlocksImage } from '../../tina/__generated__/types';
@@ -23,8 +24,21 @@ type ImageComponentProps = PageBlocksImage & {
 export default function Component(props: ImageComponentProps) {
   const breakpoint = useBreakpoint();
   const aspectRatio = findBreakpointValue(breakpoint, 'aspectRatio');
+  const [screenSize, setScreenSize] = useState({ width: 0, height: 0 });
   const settings = (props.settings as any) ?? {};
   const slideshowImageLoading = props.slideshowImageLoading;
+  const isFullsize = props.settings?.[aspectRatio] === 'fullsize';
+
+  useEffect(() => {
+    const updateScreenSize = () => {
+      setScreenSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    };
+
+    updateScreenSize();
+  }, []);
 
   const isPriorityImage = Boolean(settings.priority) || Boolean(slideshowImageLoading?.isFirstSlide);
   const shouldPreloadUpcomingSlide = Boolean(slideshowImageLoading?.isNextSlide) && !isPriorityImage;
@@ -38,8 +52,18 @@ export default function Component(props: ImageComponentProps) {
   const aspectRatioContent = (
     <AspectRatio
       data-tina-field={tinaField(props.content ?? props)}
-      ratio={aspectRatioMap[props.settings?.[aspectRatio]] ?? 16 / 9}
-      style={{ /* border: "1px solid var(--gray-12)", */ overflow: 'hidden', borderRadius: config.layout.radiusVar, }}
+      ratio={
+        isFullsize && screenSize.height > 0
+          ? screenSize.width / screenSize.height
+          : aspectRatioMap[props.settings?.[aspectRatio]] ?? 16 / 9
+      }
+      style={{
+        overflow: 'hidden',
+        borderRadius: config.layout.radiusVar,
+        ...(isFullsize && screenSize.width > 0
+          ? { width: screenSize.width, height: screenSize.height }
+          : {}),
+      }}
     
     >
       <NextImage
@@ -53,7 +77,7 @@ export default function Component(props: ImageComponentProps) {
         blurDataURL={props.content?.blurImage ?? undefined}
         placeholder={props.content?.blurImage ? 'blur' : 'empty'}
         fill
-        sizes={imageSizes}
+        sizes={isFullsize ? '100vw' : imageSizes}
         priority={isPriorityImage}
         loading={loadingMode}
         fetchPriority={isPriorityImage || shouldPreloadUpcomingSlide ? 'high' : 'auto'}
