@@ -23,6 +23,11 @@ export default {
           type: 'string',
           options: ['classic', 'solid', 'soft', 'surface', 'outline', 'ghost'],
         },
+        {
+          name: 'inlineFloat',
+          label: 'Inline Float',
+          type: 'boolean',
+        }
       ],
     },
     LinkField,
